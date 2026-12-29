@@ -93,8 +93,9 @@ function card(p){
   if(settings.diagnosis) details.push(`<div class="diagnosis">${esc(p.diagnosis)}</div>`);
   if(settings.problems) details.push(`<div class="mini-label">Problem list</div><ul class="problems">${split(p.problems).slice(0,3).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`);
   if(settings.investigations&&p.investigations) details.push(`<div class="mini-label">Key investigations</div><p class="card-text">${esc(split(p.investigations).slice(0,2).join(' · '))}</p>`);
+  if(settings.lines&&p.lines) details.push(`<div class="mini-label">Lines / drains</div><p class="card-text">${esc(split(p.lines).join(' · '))}</p>`);
   if(settings.medications&&p.medications) details.push(`<div class="mini-label">Current medications</div><p class="card-text">${esc(split(p.medications).slice(0,2).join(' · '))}</p>`);
-  const chips=[];if(settings.operation&&op)chips.push(op);if(settings.lines&&p.lines)chips.push(`<span class="chip">${split(p.lines).length} line(s)/drain(s)</span>`);if(settings.dressing&&p.dressing)chips.push(`<span class="chip">Review · ${esc(timeText(p.dressing))}</span>`);
+  const chips=[];if(settings.operation&&op)chips.push(op);if(settings.dressing&&p.dressing)chips.push(`<span class="chip">Review · ${esc(timeText(p.dressing))}</span>`);
   return `<article class="patient-card" data-id="${p.id}"><div class="card-top"><div>${settings.bed?`<div class="bed">BED ${esc(p.bed)}</div>`:''}${settings.name?`<div class="patient-name">${esc(p.name)}</div>`:''}${settings.demographics||settings.admissionDate?`<div class="patient-meta">${settings.demographics?`${esc(p.age)} years · ${esc(p.sex)}`:''}${settings.demographics&&settings.admissionDate?' · ':''}${settings.admissionDate?`Admitted ${esc(dateText(p.admissionDate))}`:''}</div>`:''}</div>${settings.priority&&p.priority==='priority'?'<span class="priority">PRIORITY</span>':''}</div>${details.join('')}<div class="chip-row">${chips.join('')}</div></article>`
 }
 function section(title,text){return `<section class="detail-section"><h3>${title}</h3><p>${esc(text||'Not recorded').replace(/\n/g,'<br>')}</p></section>`}
